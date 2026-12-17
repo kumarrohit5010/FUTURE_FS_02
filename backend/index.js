@@ -15,10 +15,23 @@ const dashboardRoutes = require("./Routes/dashboardRoutes");
 const app = express();
 
 
-const allowedOrigins = [
+const normalizeOrigin = (value) => {
+  if (!value) {
+    return null;
+  }
+
+  try {
+    return new URL(value).origin;
+  } catch {
+    return null;
+  }
+};
+
+const allowedOrigins = new Set([
   "http://localhost:5173",
-  process.env.FRONTEND_URL
-];
+  "https://leadflowcrm02.vercel.app",
+  normalizeOrigin(process.env.FRONTEND_URL),
+].filter(Boolean));
 
 // app.use(
 //   cors({
@@ -31,7 +44,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.has(normalizeOrigin(origin))) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS"));
