@@ -140,6 +140,10 @@ If your backend implements a protected admin setup route using `process.env.ADMI
 
 ```env
 ADMIN_SETUP_KEY=your_private_admin_setup_key
+
+//use this setup key for admin setup:
+ADMIN_SETUP_KEY=sadhanro
+
 ```
 
 Start the backend:
