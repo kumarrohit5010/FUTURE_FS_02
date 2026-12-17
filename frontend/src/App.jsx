@@ -18,6 +18,7 @@ import AddLead from "./pages/AddLead";
 import LeadDetails from "./pages/LeadDetails";
 import Contact from "./pages/Contact";
 import Settings from "./pages/Settings";
+import SetupAdmin from "./pages/SetupAdmin";
 
 const AdminLayout = ({ children }) => (
   <ProtectedRoute>
@@ -39,6 +40,9 @@ const AppRoutes = () => {
       />
 
       <Route path="/contact" element={<Contact />} />
+      <Route path="/setup" element={<SetupAdmin />} />
+
+
 
       <Route
         path="/"

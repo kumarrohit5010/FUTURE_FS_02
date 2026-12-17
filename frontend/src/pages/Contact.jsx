@@ -85,6 +85,7 @@ const Contact = () => {
           <button className="primary-btn" disabled={loading}>
             {loading ? "Submitting..." : "Submit Inquiry"}
           </button>
+          
         </form>
       </div>
     </div>

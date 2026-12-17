@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { BriefcaseBusiness, Lock, Mail } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
+import CreatePublicLead from "./CreatePublicLead";
 
 const Login = () => {
   const { login } = useAuth();
@@ -41,6 +42,9 @@ const Login = () => {
     } 
   };
 
+
+
+
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
@@ -49,6 +53,7 @@ const Login = () => {
         </div>
 
         <h1>Welcome to LeadFlow</h1>
+       
         <p>Sign in to manage your client leads.</p>
 
         {error && <div className="error-message">{error}</div>}
@@ -77,14 +82,39 @@ const Login = () => {
           />
         </div>
 
+       
+
         <button className="primary-btn" disabled={loading}>
           {loading ? "Signing in..." : "Sign In"}
         </button>
 
+        
+
+        
         <small className="login-footer">
           Secure administrator access
         </small>
       </form>
+      
+<div className="button-group">
+  <button
+    type="button"
+    className="primary-btn"
+    onClick={() => navigate("/setup")}
+  >
+    Setup Admin Account
+  </button>
+
+  <button
+    type="button"
+    className="primary-btn"
+    onClick={() => navigate("/contact")}
+  >
+    Create Public Lead Form
+  </button>
+</div>
+
+       
     </div>
   );
 };

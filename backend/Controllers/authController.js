@@ -133,3 +133,26 @@ exports.loginAdmin = async (req, res) => {
     });
   }
 };
+
+exports.deleteAdminAccount = async (req, res) => {
+  try {
+    const admin = await Admin.findByIdAndDelete(req.admin.id);
+
+    if (!admin) {
+      return res.status(404).json({
+        success: false,
+        message: "Admin account not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Admin account deleted successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
