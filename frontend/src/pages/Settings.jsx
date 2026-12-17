@@ -6,22 +6,16 @@ import { Trash2 } from "lucide-react";
 import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
+import DeleteConfirmationDialog from "../components/DeleteConfirmationDialog";
 
 const Settings = () => {
   const { admin, logout } = useAuth();
   const navigate = useNavigate();
   const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const deleteAccount = async () => {
-    const confirmed = window.confirm(
-      "Delete your administrator account? This cannot be undone. Your leads and notes will be kept, and you will be redirected to admin setup."
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
     setDeleteError("");
     setDeleting(true);
 
@@ -30,6 +24,7 @@ const Settings = () => {
       logout();
       navigate("/setup", { replace: true });
     } catch (error) {
+      setShowDeleteDialog(false);
       setDeleteError(
         error.response?.status === 404
           ? "Delete endpoint not found. Restart the backend to load the account deletion route."
@@ -72,13 +67,24 @@ const Settings = () => {
         <button
           type="button"
           className="danger-btn"
-          onClick={deleteAccount}
+          onClick={() => setShowDeleteDialog(true)}
           disabled={deleting}
         >
           <Trash2 size={17} />
-          {deleting ? "Deleting account..." : "Delete my admin account"}
+          Delete my admin account
         </button>
       </div>
+
+      {showDeleteDialog && (
+        <DeleteConfirmationDialog
+          title="Delete administrator account?"
+          description="This permanently deletes your administrator account and cannot be undone. Your leads and notes will remain. You’ll be signed out and need to set up an administrator account again."
+          confirmLabel="Delete account"
+          isDeleting={deleting}
+          onCancel={() => setShowDeleteDialog(false)}
+          onConfirm={deleteAccount}
+        />
+      )}
     </div>
   );
 };

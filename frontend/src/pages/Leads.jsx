@@ -5,12 +5,15 @@ import { Search, Trash2, Eye } from "lucide-react";
 
 import API from "../services/api";
 import Navbar from "../components/Navbar";
+import DeleteConfirmationDialog from "../components/DeleteConfirmationDialog";
 
 const Leads = () => {
   const [leads, setLeads] = useState([]);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All");
   const [error, setError] = useState("");
+  const [selectedLead, setSelectedLead] = useState(null);
+  const [deletingLead, setDeletingLead] = useState(false);
 
   const fetchLeads = async () => {
     try {
@@ -41,16 +44,25 @@ const Leads = () => {
     }
   };
 
-  const deleteLead = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this lead?")) {
+  const deleteLead = async () => {
+    if (!selectedLead) {
       return;
     }
 
+    setError("");
+    setDeletingLead(true);
+
     try {
-      await API.delete(`/leads/${id}`);
-      fetchLeads();
+      await API.delete(`/leads/${selectedLead._id}`);
+      setLeads((currentLeads) =>
+        currentLeads.filter((lead) => lead._id !== selectedLead._id)
+      );
+      setSelectedLead(null);
     } catch {
       setError("Unable to delete lead.");
+      setSelectedLead(null);
+    } finally {
+      setDeletingLead(false);
     }
   };
 
@@ -147,7 +159,7 @@ const Leads = () => {
 
                       <button
                         className="icon-button delete-button"
-                        onClick={() => deleteLead(lead._id)}
+                        onClick={() => setSelectedLead(lead)}
                         aria-label="Delete lead"
                       >
                         <Trash2 size={17} />
@@ -166,6 +178,17 @@ const Leads = () => {
           </table>
         </div>
       </div>
+
+      {selectedLead && (
+        <DeleteConfirmationDialog
+          title="Delete lead?"
+          description={`This permanently deletes the lead for ${selectedLead.name}. You cannot undo this action.`}
+          confirmLabel="Delete lead"
+          isDeleting={deletingLead}
+          onCancel={() => setSelectedLead(null)}
+          onConfirm={deleteLead}
+        />
+      )}
     </div>
   );
 };
